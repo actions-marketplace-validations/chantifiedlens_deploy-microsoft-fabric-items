@@ -1,4 +1,4 @@
-# Deploy Microsoft Fabric workspace items
+# Deploy Microsoft Fabric workspace items with fabric-cicd
 
 This composite GitHub Action performs the following steps to deploy Microsoft Fabric items to a workspace. By deploying metadata about the items that are stored within a Git repository that has been connected to a Microsoft Fabric workspace with [Microsoft Fabric Git integration](https://learn.microsoft.com/en-us/fabric/cicd/git-integration/intro-to-git-integration?tabs=azure-devops).
 
