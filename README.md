@@ -2,7 +2,11 @@
 
 This composite GitHub Action performs the following steps to deploy Microsoft Fabric items to a workspace. By deploying metadata about the items that are stored within a Git repository that has been connected to a Microsoft Fabric workspace with [Microsoft Fabric Git integration](https://learn.microsoft.com/en-us/fabric/cicd/git-integration/intro-to-git-integration?tabs=azure-devops).
 
-This is done with the [fabric-cicd](https://github.com/microsoft/fabric-cicd) Python library. The steps performed are as below:
+For example, suppose your workspace contains a Power BI report and a semantic model, and you've configured Microsoft Fabric Git integration with GitHub. The metadata for these items is stored in your GitHub repository. You can then set up a GitHub Actions workflow in that same repository and use this GitHub Action to deploy these items to other Microsoft Fabric workspaces.
+
+This GitHub Action utilizes the [fabric-cicd](https://github.com/microsoft/fabric-cicd) Python library. To manage expectations, ideally you need some fabric-cicd knowledge to make the most out of this GitHub Action. Especially when it comes to utilizing [fabric-cicd parameterization](https://microsoft.github.io/fabric-cicd/latest/how_to/parameterization/) (see the notes section for further details).
+
+The steps performed are as below:
 
 - Checks out the repository
 - Sets up Python
@@ -40,14 +44,14 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Deploy Fabric items
-        uses: ChantifiedLens/deploy-microsoft-fabric-items@v1.0.0
+        uses: ChantifiedLens/deploy-microsoft-fabric-items@v1.2.0
         with:
           azure-client-id: ${{ secrets.AZURE_CLIENT_ID }}
           azure-client-secret: ${{ secrets.AZURE_CLIENT_SECRET }}
           azure-tenant-id: ${{ secrets.AZURE_TENANT_ID }}
           workspace-id: ${{ vars.TestWorkspace }}
           environment-name: 'Test'
-          fabric-cicd-version: '0.1.30'
+          fabric-cicd-version: '0.1.33'
           repository-directory: './workspace'
           items-in-scope: ${{ vars.ItemsInScope }}
 
